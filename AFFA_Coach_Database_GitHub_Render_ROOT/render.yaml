@@ -1,0 +1,23 @@
+# Render Blueprint for AFFA Coach Database
+# Create a managed PostgreSQL database in Render and set DATABASE_URL on the web service.
+services:
+  - type: web
+    name: affa-coach-database
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz/
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: SECURE_SSL_REDIRECT
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+    disk:
+      name: affa-private-uploads
+      mountPath: /app/private_uploads
+      sizeGB: 10
